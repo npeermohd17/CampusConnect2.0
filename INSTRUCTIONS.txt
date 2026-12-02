@@ -1,0 +1,19 @@
+CampusConnect — RYMEC, Ballari (IDT project)
+
+HOW TO RUN
+  Option 1: Double-click index.html (works offline).
+  Option 2: VS Code -> right-click index.html -> "Open with Live Server".
+No installation, backend, login or internet connection is needed.
+
+FILES
+  index.html  style.css  script.js  data.js  icons.js
+  RYMEC-Logo.jpg, RYMEC-Home-Hero.png, RYMEC-CampusConnect-Map.png
+  assets/floors/  Main Building (Ground, 1st, 2nd Floor) & EEE Block floor plan images.
+
+DATA RULES
+  Faculty lists are in data.js, copied verbatim from the previous version. Floor plans and
+  department/office/lab locations match the verified floor plan diagrams.
+  To add verified details later, edit FLOOR_PLANS, OFFICES, LABS and PLACES at the top of script.js.
+
+STORAGE
+  Keys used in the browser's localStorage: campusConnectStudentProfile, campusConnectTheme.

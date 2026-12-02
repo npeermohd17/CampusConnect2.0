@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102b4c">
+<meta name="description" content="CampusConnect helps RYMEC students find faculty, laboratories, offices and campus locations.">
+<title>CampusConnect | RYMEC</title>
+<link rel="icon" type="image/png" href="assets/logo-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CampusConnect">
+<link rel="apple-touch-icon" href="assets/logo-192.png">
+<script>
+/* Apply the saved theme before first paint so there is no day-to-night flash. */
+try { document.documentElement.dataset.theme = localStorage.getItem("campusConnectTheme") === "night" ? "night" : "day"; } catch (e) {}
+/* Register service worker for offline / PWA install support */
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(function(){});
+</script>
+<link rel="stylesheet" href="style.css?v=17">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="header">
+  <a class="brand" href="#/home" aria-label="CampusConnect home">
+    <span class="logo"><img src="assets/logo-192.png" width="46" height="46" alt="RYMEC college logo"></span>
+    <span class="brand-text"><strong>CampusConnect</strong><small>RYMEC · Ballari</small></span>
+  </a>
+  <div class="theme-switch-wrap">
+    <button class="theme-toggle" id="themeToggleButton" type="button" role="switch" aria-checked="false" aria-label="Switch to night mode" title="Switch to night mode">
+      <span class="theme-toggle-knob"><i data-icon="moon"></i></span>
+    </button>
+    <span class="theme-mode-label" id="themeModeLabel">Day</span>
+  </div>
+</header>
+
+<div id="main" tabindex="-1">
+  <main id="homePage">
+    <section class="hero">
+      <picture class="hero-bg">
+        <img src="RYMEC-Home-Hero.png" alt="" width="1905" height="826" decoding="async">
+      </picture>
+      <div class="hero-copy">
+        <p class="hero-tag">Your campus, connected</p>
+        <h1>Find your campus.<br>Find your way.</h1>
+        <p class="hero-lead">Faculty, laboratories, offices and campus locations in seconds.</p>
+        <label class="search-box"><i data-icon="search"></i>
+          <input type="search" id="campusSearch" placeholder="Search faculty, labs, offices…" aria-label="Search CampusConnect" autocomplete="off" enterkeyhint="search">
+        </label>
+      </div>
+    </section>
+
+    <section class="section" id="searchSection" aria-live="polite" hidden>
+      <div class="section-heading"><h2>Search results</h2><p id="resultCount">Start searching your campus.</p></div>
+      <div id="resultsContainer" class="results"></div>
+    </section>
+
+    <div id="welcomeSlot"></div>
+
+    <section class="section" aria-labelledby="launchTitle">
+      <div class="section-heading"><h2 id="launchTitle">Where do you need to go?</h2><p>Campus Quick Launch</p></div>
+      <div class="action-grid">
+        <a class="action-card" href="#/departments"><span class="tile-icon"><i data-icon="users"></i></span><span class="tile-copy"><strong>Meet Faculty</strong><small>Browse by department</small></span><i data-icon="arrow-up-right" class="tile-go"></i></a>
+        <a class="action-card" href="#/labs"><span class="tile-icon"><i data-icon="flask-conical"></i></span><span class="tile-copy"><strong>Find a Lab</strong><small>Laboratories by department</small></span><i data-icon="arrow-up-right" class="tile-go"></i></a>
+        <a class="action-card" href="#/map"><span class="tile-icon"><i data-icon="navigation"></i></span><span class="tile-copy"><strong>Navigate Campus</strong><small>Interactive campus map</small></span><i data-icon="arrow-up-right" class="tile-go"></i></a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="officeTitle">
+      <div class="section-heading"><h2 id="officeTitle">Offices &amp; Student Services</h2><p>Quick access to important campus offices</p></div>
+      <div class="office-grid">
+        <a href="#/office/principal"><i data-icon="landmark"></i><span>Principal Office</span></a>
+        <a href="#/office/vice-principal"><i data-icon="user-round-check"></i><span>Vice Principal Office</span></a>
+        <a href="#/office/college-office"><i data-icon="briefcase-business"></i><span>College Office</span></a>
+        <a href="#/office/reception"><i data-icon="concierge-bell"></i><span>Reception / Enquiry Desk</span></a>
+        <a href="#/office/admissions"><i data-icon="clipboard-check"></i><span>Admissions Office</span></a>
+        <a href="#/office/accounts"><i data-icon="wallet"></i><span>Accounts Section</span></a>
+        <a href="#/office/examination"><i data-icon="file-check"></i><span>Examination Section</span></a>
+        <a href="#/office/hod"><i data-icon="graduation-cap"></i><span>HOD Office</span></a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="newTitle">
+      <div class="newcomer">
+        <div class="section-heading"><h2 id="newTitle">First time at RYMEC?</h2><p>Three simple steps to get started</p></div>
+        <ol class="steps">
+          <li><a href="#/place/front-gate"><span class="step-n">1</span><span><strong>Find the Main Gate</strong><small>See where it is on the campus map</small></span><i data-icon="chevron-right"></i></a></li>
+          <li><a href="#/office/reception"><span class="step-n">2</span><span><strong>Check the Reception / Enquiry Desk</strong><small>The best place to ask for directions</small></span><i data-icon="chevron-right"></i></a></li>
+          <li><a href="#/departments"><span class="step-n">3</span><span><strong>Find your department</strong><small>Faculty lists for every branch</small></span><i data-icon="chevron-right"></i></a></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <main id="contentPage" class="content-page" hidden>
+    <div id="pageContent"></div>
+  </main>
+</div>
+
+<nav class="bottom-nav" aria-label="Main navigation">
+  <a class="nav-item active" href="#/home" data-nav="home"><i data-icon="house"></i><span>Home</span></a>
+  <a class="nav-item" href="#/search" data-nav="search"><i data-icon="search"></i><span>Search</span></a>
+  <a class="nav-item" href="#/map" data-nav="map"><i data-icon="map"></i><span>Map</span></a>
+  <a class="nav-item" href="#/departments" data-nav="departments"><i data-icon="building-2"></i><span>Departments</span></a>
+  <a class="nav-item" href="#/profile" data-nav="profile"><i data-icon="user-round"></i><span>Profile</span></a>
+</nav>
+
+<div class="modal-backdrop" id="profileModal" hidden>
+  <section class="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+    <div class="modal-handle" aria-hidden="true"></div>
+    <button class="modal-close" id="closeProfile" type="button" aria-label="Close"><i data-icon="x"></i></button>
+    <div class="modal-heading">
+      <span class="modal-avatar"><i data-icon="user-round"></i></span>
+      <div><p class="eyebrow">CampusConnect · RYMEC</p><h2 id="profileTitle">Your Student Profile</h2></div>
+    </div>
+    <form id="profileForm" novalidate>
+      <label for="profileName">Student name</label>
+      <input id="profileName" name="name" type="text" placeholder="Your name" maxlength="60" autocomplete="name" aria-describedby="errName">
+      <p class="field-error" id="errName" role="alert"></p>
+
+      <label for="profileUsn">USN <span class="optional">(optional)</span></label>
+      <input id="profileUsn" name="usn" type="text" placeholder="e.g. 3VC25CS000" maxlength="20" autocapitalize="characters" autocomplete="off" aria-describedby="errUsn">
+      <p class="field-error" id="errUsn" role="alert"></p>
+
+      <label for="profileDepartment">Department</label>
+      <select id="profileDepartment" name="department" aria-describedby="errDepartment">
+        <option value="">Select department</option>
+        <option>CSE</option><option>CSE AIML</option><option>CSE CYBER SECURITY</option><option>CSE DATA SCIENCE</option><option>ISE</option><option>ECE</option><option>EEE</option><option>MECHANICAL</option><option>CIVIL</option>
+      </select>
+      <p class="field-error" id="errDepartment" role="alert"></p>
+
+      <label for="profileSemester">Semester</label>
+      <select id="profileSemester" name="semester" aria-describedby="errSemester">
+        <option value="">Select semester</option>
+        <option>1st Semester</option><option>2nd Semester</option><option>3rd Semester</option><option>4th Semester</option><option>5th Semester</option><option>6th Semester</option><option>7th Semester</option><option>8th Semester</option>
+      </select>
+      <p class="field-error" id="errSemester" role="alert"></p>
+
+      <button class="btn-primary" type="submit"><span>Save profile</span></button>
+      <p class="form-message" id="profileSaveMessage" role="status"></p>
+    </form>
+  </section>
+</div>
+
+<div class="lightbox-backdrop" id="floorLightbox" hidden>
+  <section class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-bar">
+      <div><p class="eyebrow">Floor plan</p><h2 id="lightboxTitle"></h2></div>
+      <button class="modal-close static" id="closeLightbox" type="button" aria-label="Close floor plan"><i data-icon="x"></i></button>
+    </div>
+    <div class="lightbox-img-wrap">
+      <img id="lightboxImg" src="" alt="">
+    </div>
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </section>
+</div>
+
+<script src="icons.js?v=17"></script>
+<script src="data.js?v=17"></script>
+<script src="script.js?v=17"></script>
+</body>
+</html>
